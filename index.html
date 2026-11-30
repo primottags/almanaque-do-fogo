@@ -1,0 +1,449 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Em que mês o fogo costuma chegar em cada região e município do Brasil, com dados abertos do MapBiomas. Para se preparar antes da época do fogo."><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style><title>Almanaque do Fogo</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: almanaque de bolso — capa curta, a "roda do fogo" (12 regiões × 12 meses) como peça central, depois uma ficha por região em duas colunas no desktop e uma no celular. */
+:root{
+  --papel:#ECEDE7; --folha:#F7F7F3; --tinta:#1B1E1A; --tinta-2:#4C524A; --linha:#C9CCC2;
+  --rio:#1F4D45;
+  --r1:#DADCD2; --r2:#E6B449; --r3:#D4652A; --r4:#8C2114; --r-txt-claro:#FFF8F0; --r-txt-escuro:#1B1E1A;
+  --c-pasto:#C7AE4C; --c-flor:#2E6A3D; --c-alag:#3F8CA2; --c-campo:#9DB463; --c-cerr:#8A7434; --c-mos:#D29A6D; --c-lav:#E3D37A; --c-out:#9A9D95;
+  --ceu:#F2E3C8; --fumaca:#B9B4A8; --tronco:#6B5233; --copa-cerr:#5E7A3A; --capim:#8FA552; --boi:#F4F0E6; --c-flor2:#3F7F4E; --chao-flor:#24502F; --c-cerr2:#6F5D28; --c-campo2:#B5C67F; --agua-brilho:#CFE6EC; --c-lav2:#D3C164; --silo:#C9CCC2;
+  --f-tit:"Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
+  --f-txt:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --f-num:"IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --papel:#131512; --folha:#1C1F1B; --tinta:#E9EAE3; --tinta-2:#A7ADA3; --linha:#353A33; --rio:#7FC2B2;
+  --r1:#272A25; --r2:#8A6A1E; --r3:#9E3C16; --r4:#FF7B45; --r-txt-claro:#FFF6EE; --r-txt-escuro:#E9EAE3;
+  --c-pasto:#B79E3F; --c-flor:#4C9A5E; --c-alag:#5AA6BC; --c-campo:#97AF5B; --c-cerr:#A48C45; --c-mos:#C98F62; --c-lav:#CFC06A; --c-out:#7D8079;
+ --ceu:#2B2A22; --fumaca:#5A5850; --tronco:#7A6040; --copa-cerr:#56703A; --capim:#7E9448; --boi:#D9D4C8; --c-flor2:#3A6E46; --chao-flor:#1E3F26; --c-cerr2:#7E6A30; --c-campo2:#7C8E4C; --agua-brilho:#8FC0CE; --c-lav2:#B5A653; --silo:#6A6E66;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --papel:#131512; --folha:#1C1F1B; --tinta:#E9EAE3; --tinta-2:#A7ADA3; --linha:#353A33; --rio:#7FC2B2;
+  --r1:#272A25; --r2:#8A6A1E; --r3:#9E3C16; --r4:#FF7B45; --r-txt-claro:#FFF6EE; --r-txt-escuro:#E9EAE3;
+  --c-pasto:#B79E3F; --c-flor:#4C9A5E; --c-alag:#5AA6BC; --c-campo:#97AF5B; --c-cerr:#A48C45; --c-mos:#C98F62; --c-lav:#CFC06A; --c-out:#7D8079;
+ --ceu:#2B2A22; --fumaca:#5A5850; --tronco:#7A6040; --copa-cerr:#56703A; --capim:#7E9448; --boi:#D9D4C8; --c-flor2:#3A6E46; --chao-flor:#1E3F26; --c-cerr2:#7E6A30; --c-campo2:#7C8E4C; --agua-brilho:#8FC0CE; --c-lav2:#B5A653; --silo:#6A6E66;
+  color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--papel);color:var(--tinta);font:400 1.0625rem/1.6 var(--f-txt);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 3rem}
+.pag{max-width:1120px;margin:0 auto}
+h1,h2,h3,h4{font-family:var(--f-tit);text-wrap:balance;margin:0;line-height:1.05}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--r3);outline-offset:2px}
+strong{font-weight:700}
+
+/* capa */
+.capa{padding-block:3.5rem 2rem;display:grid;gap:1.5rem;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:end;border-bottom:2px solid var(--tinta)}
+.capa .selo{font:500 .8rem/1 var(--f-num);letter-spacing:.12em;text-transform:uppercase;color:var(--rio);margin:0 0 1rem}
+.capa h1{font-size:clamp(2.6rem,8vw,5.6rem);font-weight:800;letter-spacing:-.02em}
+.capa h1 span{display:block;color:var(--r3)}
+.capa .sub{margin:0;font-size:1.15rem;max-width:38ch;color:var(--tinta-2)}
+.capa .sub strong{color:var(--tinta)}
+@media (max-width:760px){.capa{grid-template-columns:1fr;padding-block:2.5rem 1.5rem}}
+
+/* seções */
+section{padding-block:2.5rem 1rem}
+.sec-cab{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5rem 1.5rem;margin-bottom:1.25rem}
+.sec-cab h2{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:800}
+.sec-cab p{margin:0;max-width:60ch;color:var(--tinta-2)}
+.texto{max-width:66ch}
+.texto p{margin:0 0 1rem}
+
+/* legenda */
+.legenda{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;list-style:none;margin:0;padding:0;font-size:.95rem}
+.legenda li{display:flex;align-items:center;gap:.5rem}
+.legenda i{width:1.4rem;height:1rem;border-radius:2px;display:inline-block}
+.legenda small{color:var(--tinta-2);font-family:var(--f-num);font-size:.78rem}
+
+/* roda do fogo */
+.tab-wrap{overflow-x:auto;background:var(--folha);border:1px solid var(--linha);border-radius:6px;padding:.75rem}
+.roda{border-collapse:separate;border-spacing:3px;width:100%;min-width:640px;font-family:var(--f-num);font-variant-numeric:tabular-nums}
+.roda thead th{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--tinta-2);font-weight:500;padding:.25rem 0}
+.roda tbody th{font:700 .95rem/1.2 var(--f-txt);text-align:left;padding-right:.75rem;white-space:nowrap}
+.roda tbody th a{text-decoration:none;border-bottom:1px solid var(--linha)}
+.roda tbody th a:hover{border-color:var(--tinta)}
+.roda tr.grp th{font:500 .72rem/1 var(--f-num);letter-spacing:.12em;text-transform:uppercase;color:var(--rio);padding:.9rem 0 .3rem}
+.roda td{height:2.1rem;text-align:center;font-size:.74rem;border-radius:3px}
+td.r1,li.r1{background:var(--r1);color:var(--tinta-2)}
+td.r2,li.r2{background:var(--r2);color:var(--r-txt-escuro)}
+td.r3,li.r3{background:var(--r3);color:var(--r-txt-claro)}
+td.r4,li.r4{background:var(--r4);color:var(--r-txt-claro)}
+.legenda .r1{background:var(--r1);border:1px solid var(--linha)}.legenda .r2{background:var(--r2)}.legenda .r3{background:var(--r3)}.legenda .r4{background:var(--r4)}
+.nota{font-size:.88rem;color:var(--tinta-2);margin:.75rem 0 0}
+
+/* Pará inteiro */
+.para{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;align-items:start}
+.para > div{background:var(--folha);border:1px solid var(--linha);border-radius:6px;padding:1.1rem 1.2rem;min-width:0}
+.para .big{font:800 clamp(2.2rem,5vw,3rem)/1 var(--f-tit);color:var(--r3)}
+.para p{margin:.4rem 0 0;font-size:.98rem}
+@media (max-width:760px){.para{grid-template-columns:1fr}}
+
+/* fichas por região */
+.grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
+@media (max-width:860px){.grade{grid-template-columns:1fr}}
+.regiao{background:var(--folha);border:1px solid var(--linha);border-radius:6px;padding:1.25rem 1.25rem 1.1rem;display:flex;flex-direction:column;gap:.85rem;min-width:0;scroll-margin-top:1rem}
+.rg-cab{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.25rem 1rem;border-bottom:1px solid var(--linha);padding-bottom:.6rem}
+.rg-cab h3{font-size:1.7rem;font-weight:800}
+.pico{margin:0;font-family:var(--f-num);font-size:.8rem;color:var(--tinta-2);text-align:right}
+.pico b{color:var(--r3);font-size:.95rem;letter-spacing:.02em}
+.pico span{display:block}
+@media (max-width:430px){.pico{text-align:left}}
+.ano{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;font-family:var(--f-num);font-variant-numeric:tabular-nums}
+.ano li{border-radius:3px;padding:.35rem 0 .3rem;text-align:center;display:flex;flex-direction:column;gap:.1rem;min-width:0}
+.ano .m{font-size:.62rem;text-transform:uppercase;letter-spacing:.04em;opacity:.85}
+.ano .p{font-size:.72rem}
+.lead{margin:0;font-size:1.06rem}
+.apoio{margin:0;color:var(--tinta-2);font-size:.98rem}
+.fatos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin:0;border-block:1px solid var(--linha);padding-block:.7rem}
+.fatos div{min-width:0}
+.fatos dt{font:500 .68rem/1.25 var(--f-num);text-transform:uppercase;letter-spacing:.06em;color:var(--tinta-2)}
+.fatos dd{margin:.2rem 0 0;font:800 1.45rem/1.1 var(--f-tit);font-variant-numeric:tabular-nums}
+.fatos small{font:500 .72rem var(--f-num);color:var(--tinta-2);margin-left:.15rem}
+.oque h4{font:500 .7rem/1 var(--f-num);text-transform:uppercase;letter-spacing:.08em;color:var(--tinta-2);margin-bottom:.45rem}
+.oque h4 span{opacity:.7;margin-left:.4rem}
+.mun{margin-top:1rem}
+.mun-busca{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:end;margin-bottom:1.25rem}
+.mun-busca label{font-weight:700;width:100%}
+.mun-busca input{font:700 1.2rem/1.2 var(--f-tit);color:var(--tinta);background:var(--folha);border:2px solid var(--tinta);border-radius:6px;padding:.5rem .75rem;width:min(100%,26rem)}
+.mun-busca .dica{margin:0;color:var(--tinta-2);font-size:.95rem}
+#mun-ficha .regiao{max-width:44rem}
+.cob{display:flex;height:.85rem;border-radius:3px;overflow:hidden;gap:2px}
+.cob span{display:block;min-width:2px}
+.cob-leg{list-style:none;margin:.5rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.25rem 1rem;font-size:.92rem}
+.cob-leg li{display:flex;align-items:center;gap:.4rem}
+.cob-leg i{width:.8rem;height:.8rem;border-radius:2px;display:inline-block}
+.cob-leg b{font-family:var(--f-num);font-size:.85rem;font-weight:500}
+.c-pasto{background:var(--c-pasto)}.c-flor{background:var(--c-flor)}.c-alag{background:var(--c-alag)}.c-campo{background:var(--c-campo)}.c-cerr{background:var(--c-cerr)}.c-mos{background:var(--c-mos)}.c-lav{background:var(--c-lav)}.c-out{background:var(--c-out)}
+.mun{margin:0;font-size:.92rem;color:var(--tinta-2)}
+.mun span{font-weight:700;color:var(--tinta)}
+@media (max-width:420px){.ano .m{font-size:.55rem}.ano .p{font-size:.62rem}.fatos dd{font-size:1.2rem}}
+
+.guajara{background:var(--folha);border:1px dashed var(--linha);border-radius:6px;padding:1rem 1.2rem;margin-top:1.25rem;max-width:66ch}
+.guajara h3{font-size:1.3rem;margin-bottom:.35rem}
+.guajara p{margin:0}
+
+footer.fontes{margin-top:3rem;border-top:2px solid var(--tinta);padding-top:1.25rem;font-size:.9rem;color:var(--tinta-2);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem 2rem}
+footer.fontes h2{font-size:1.1rem;color:var(--tinta);margin-bottom:.4rem}
+footer.fontes p{margin:0 0 .5rem}
+@media (max-width:760px){footer.fontes{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:no-preference){.roda td{transition:transform .15s}.roda td:hover{transform:scale(1.08)}}
+
+.escolha{display:flex;flex-direction:column;gap:.5rem;min-width:0}
+.escolha label{font:500 .75rem/1 var(--f-num);letter-spacing:.1em;text-transform:uppercase;color:var(--rio)}
+.escolha select{font:800 1.5rem/1.2 var(--f-tit);color:var(--tinta);background:var(--folha);border:2px solid var(--tinta);border-radius:6px;padding:.45rem .75rem;max-width:100%}
+.escolha select:focus-visible{outline:3px solid var(--r3);outline-offset:2px}
+.escolha .sub{margin-top:.5rem}
+.aviso{margin:0;font-size:.88rem;color:var(--tinta-2);font-style:italic}
+.barras{display:flex;align-items:flex-end;gap:4px;height:5.5rem}
+.barras div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:3px;min-width:0}
+.barras span{width:100%;background:var(--r3);border-radius:2px 2px 0 0;display:block}
+.barras small{font:500 .65rem var(--f-num);color:var(--tinta-2)}
+.para .big{text-transform:none}
+.capa-ilu{display:block;width:100%;height:clamp(120px,19vw,210px);margin-top:1.5rem;border-radius:6px}
+.rg-ilu{display:block;width:calc(100% + 2.5rem);max-width:none;height:auto;aspect-ratio:4/1;margin:-1.25rem -1.25rem 0;border-radius:6px 6px 0 0}
+.l{filter:drop-shadow(0 -1px 0 rgb(0 0 0 / .14))}
+.clima{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:2rem;align-items:end}
+@media (max-width:760px){.clima{grid-template-columns:1fr;gap:1rem}}
+.barras-br{height:9rem}
+.barras b{font:500 .7rem var(--f-num);color:var(--tinta-2)}
+.extremo{margin:0;font-size:.95rem;color:var(--tinta-2)}
+.extremo strong{color:var(--r4)}
+.pergunta form{display:grid;gap:.75rem;max-width:40rem}
+.pergunta fieldset{border:0;margin:0;padding:0;display:grid;gap:.5rem}
+.pergunta legend{font-weight:700;margin-bottom:.4rem;padding:0}
+.pergunta .opcoes{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem}
+.pergunta .opcoes label{display:flex;align-items:center;gap:.4rem;font-size:1.05rem}
+.pergunta select,.pergunta textarea{font:inherit;background:var(--folha);color:var(--tinta);border:1px solid var(--linha);border-radius:6px;padding:.55rem .7rem;width:100%}
+.pergunta button{justify-self:start;font:700 1rem var(--f-txt);background:var(--r3);color:#FFF8F0;border:0;border-radius:6px;padding:.7rem 1.2rem;cursor:pointer}
+.pergunta button:disabled{opacity:.6;cursor:default}
+.pergunta button:focus-visible,.pergunta select:focus-visible,.pergunta textarea:focus-visible,.pergunta input:focus-visible{outline:3px solid var(--r3);outline-offset:2px}
+</style></head><body>
+<div class="pag">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="chama" viewBox="0 0 40 50"><path d="M3 50 C-1 34 11 28 9 11 C21 22 29 30 27 17 C38 30 41 41 37 50Z" fill="var(--r4)"/><path d="M9 50 C7 38 15 33 16 21 C24 31 31 36 31 50Z" fill="var(--r3)"/><path d="M16 50 C14 42 20 38 21 31 C26 39 29 44 27 50Z" fill="var(--r2)"/></symbol>
+<symbol id="boi" viewBox="0 0 40 24"><g fill="var(--boi)"><rect x="6" y="6" width="24" height="10" rx="5"/><path d="M14 6 q3-4 7 0z"/><rect x="28" y="3" width="9" height="7" rx="3"/><rect x="9" y="14" width="3" height="10"/><rect x="15" y="14" width="3" height="10"/><rect x="23" y="14" width="3" height="10"/><rect x="27" y="14" width="3" height="10"/><path d="M6 8 q-4 4-3 10" stroke="var(--boi)" stroke-width="1.5" fill="none"/></g></symbol>
+<symbol id="v-flor" viewBox="0 0 240 80" preserveAspectRatio="xMidYMax slice"><rect width="240" height="80" fill="var(--ceu)"/><circle cx="205" cy="20" r="11" fill="var(--r2)"/><g fill="var(--fumaca)" opacity="0.8"><circle cx="52" cy="22" r="9"/><circle cx="62" cy="16" r="11"/><circle cx="74" cy="20" r="9"/><circle cx="64" cy="27" r="8"/><circle cx="44" cy="26" r="6"/></g><g fill="var(--c-flor2)"><circle cx="-4" cy="46" r="10"/><circle cx="-11" cy="50" r="6"/><circle cx="4" cy="49" r="7"/></g><g fill="var(--c-flor2)"><circle cx="18" cy="46" r="10"/><circle cx="11" cy="50" r="6"/><circle cx="26" cy="49" r="7"/></g><g fill="var(--c-flor2)"><circle cx="40" cy="46" r="10"/><circle cx="33" cy="50" r="6"/><circle cx="48" cy="49" r="7"/></g><g fill="var(--c-flor2)"><circle cx="62" cy="46" r="10"/><circle cx="55" cy="50" r="6"/><circle cx="70" cy="49" r="7"/></g><g fill="var(--c-flor2)"><circle cx="84" cy="46" r="10"/><circle cx="77" cy="50" r="6"/><circle cx="92" cy="49" r="7"/></g><g fill="var(--c-flor2)"><circle cx="106" cy="46" r="10"/><circle cx="99" cy="50" r="6"/><circle cx="114" cy="49" r="7"/></g><g fill="var(--c-flor2)"><circle cx="128" cy="46" r="10"/><circle cx="121" cy="50" r="6"/><circle cx="136" cy="49" r="7"/></g><g fill="var(--c-flor2)"><circle cx="150" cy="46" r="10"/><circle cx="143" cy="50" r="6"/><circle cx="158" cy="49" r="7"/></g><g fill="var(--c-flor2)"><circle cx="172" cy="46" r="10"/><circle cx="165" cy="50" r="6"/><circle cx="180" cy="49" r="7"/></g><g fill="var(--c-flor2)"><circle cx="194" cy="46" r="10"/><circle cx="187" cy="50" r="6"/><circle cx="202" cy="49" r="7"/></g><g fill="var(--c-flor2)"><circle cx="216" cy="46" r="10"/><circle cx="209" cy="50" r="6"/><circle cx="224" cy="49" r="7"/></g><g fill="var(--c-flor2)"><circle cx="238" cy="46" r="10"/><circle cx="231" cy="50" r="6"/><circle cx="246" cy="49" r="7"/></g><use href="#chama" x="30" y="37" width="20" height="25"/><use href="#chama" x="48" y="32" width="24" height="30"/><use href="#chama" x="66" y="40" width="18" height="22"/><g fill="var(--c-flor)"><circle cx="91" cy="58" r="11"/><circle cx="83" cy="62" r="7"/><circle cx="99" cy="61" r="8"/></g><g fill="var(--c-flor)"><circle cx="115" cy="58" r="11"/><circle cx="107" cy="62" r="7"/><circle cx="123" cy="61" r="8"/></g><g fill="var(--c-flor)"><circle cx="139" cy="58" r="11"/><circle cx="131" cy="62" r="7"/><circle cx="147" cy="61" r="8"/></g><g fill="var(--c-flor)"><circle cx="163" cy="58" r="11"/><circle cx="155" cy="62" r="7"/><circle cx="171" cy="61" r="8"/></g><g fill="var(--c-flor)"><circle cx="187" cy="58" r="11"/><circle cx="179" cy="62" r="7"/><circle cx="195" cy="61" r="8"/></g><g fill="var(--c-flor)"><circle cx="211" cy="58" r="11"/><circle cx="203" cy="62" r="7"/><circle cx="219" cy="61" r="8"/></g><g fill="var(--c-flor)"><circle cx="235" cy="58" r="11"/><circle cx="227" cy="62" r="7"/><circle cx="243" cy="61" r="8"/></g><g fill="var(--c-flor)"><circle cx="259" cy="58" r="11"/><circle cx="251" cy="62" r="7"/><circle cx="267" cy="61" r="8"/></g><g fill="var(--c-flor)"><circle cx="0" cy="60" r="9"/><circle cx="-6" cy="63" r="6"/><circle cx="7" cy="63" r="6"/></g><g fill="var(--c-flor)"><circle cx="20" cy="60" r="9"/><circle cx="14" cy="63" r="6"/><circle cx="27" cy="63" r="6"/></g><rect class="l" y="64" width="240" height="16" fill="var(--chao-flor)"/></symbol>
+<symbol id="v-cerr" viewBox="0 0 240 80" preserveAspectRatio="xMidYMax slice"><rect width="240" height="80" fill="var(--ceu)"/><circle cx="40" cy="20" r="11" fill="var(--r2)"/><path class="l" d="M0 52 Q30 49 60 54 Q90 55 120 51 Q150 47 180 52 Q210 54 240 54 V400 H0Z" fill="var(--c-campo)" opacity="1"/><path d="M150 58 q-2 -9 2 -14 q-5 -4 -8 -7 l2 -1 q4 4 7 5 q3 -4 6 -6 l1 2 q-4 3 -4 7 q-2 5 0 15z" fill="var(--tronco)"/><g fill="var(--copa-cerr)"><ellipse cx="143" cy="36" rx="7" ry="4"/><ellipse cx="157" cy="33" rx="8" ry="4"/><ellipse cx="151" cy="30" rx="5" ry="4"/></g><path d="M205 56 q-2 -8 2 -13 q-5 -3 -7 -6 l2 -1 q3 3 6 5 q2 -4 6 -6 l1 2 q-3 2 -4 6 q-2 5 0 14z" fill="var(--tronco)"/><g fill="var(--copa-cerr)"><ellipse cx="199" cy="36" rx="6" ry="4"/><ellipse cx="211" cy="34" rx="7" ry="4"/><ellipse cx="206" cy="31" rx="5" ry="3"/></g><path class="l" d="M0 62 Q30 56 60 64 Q90 63 120 60 Q150 57 180 63 Q210 64 240 61 V400 H0Z" fill="var(--c-cerr)" opacity="1"/><path d="M118 72 q-2 -11 2 -18 q-7 -4 -10 -9 l2 -1 q4 4 9 7 q3 -6 8 -8 l1 2 q-4 3 -6 9 q-2 7 0 19z" fill="var(--tronco)"/><g fill="var(--copa-cerr)"><ellipse cx="109" cy="44" rx="9" ry="6"/><ellipse cx="127" cy="41" rx="10" ry="6"/><ellipse cx="119" cy="38" rx="7" ry="4"/></g><use href="#chama" x="40" y="42" width="22" height="28"/><use href="#chama" x="60" y="40" width="26" height="32"/><use href="#chama" x="80" y="45" width="20" height="25"/><g fill="var(--fumaca)" opacity="0.8"><circle cx="58" cy="30" r="9"/><circle cx="68" cy="24" r="11"/><circle cx="80" cy="28" r="9"/><circle cx="70" cy="35" r="8"/><circle cx="50" cy="34" r="6"/></g><path d="M9 78 l2 -8 l2 6 l2 -10 l2 9 l2 -6 l1 8z" fill="var(--c-cerr2)"/><path d="M95 78 l2 -8 l2 6 l2 -10 l2 9 l2 -6 l1 8z" fill="var(--c-cerr2)"/><path d="M175 78 l2 -8 l2 6 l2 -10 l2 9 l2 -6 l1 8z" fill="var(--c-cerr2)"/><path d="M223 78 l2 -8 l2 6 l2 -10 l2 9 l2 -6 l1 8z" fill="var(--c-cerr2)"/></symbol>
+<symbol id="v-pasto" viewBox="0 0 240 80" preserveAspectRatio="xMidYMax slice"><rect width="240" height="80" fill="var(--ceu)"/><circle cx="210" cy="18" r="11" fill="var(--r2)"/><path class="l" d="M0 50 Q30 45 60 50 Q90 52 120 51 Q150 43 180 47 Q210 51 240 52 V400 H0Z" fill="var(--c-campo)" opacity="1"/><path class="l" d="M0 60 Q30 57 60 58 Q90 61 120 59 Q150 58 180 60 Q210 62 240 61 V400 H0Z" fill="var(--c-pasto)" opacity="1"/><rect x="110" y="54" width="2.5" height="13" fill="var(--tronco)"/><rect x="126" y="54" width="2.5" height="13" fill="var(--tronco)"/><rect x="142" y="54" width="2.5" height="13" fill="var(--tronco)"/><rect x="158" y="54" width="2.5" height="13" fill="var(--tronco)"/><rect x="174" y="54" width="2.5" height="13" fill="var(--tronco)"/><rect x="190" y="54" width="2.5" height="13" fill="var(--tronco)"/><rect x="206" y="54" width="2.5" height="13" fill="var(--tronco)"/><rect x="222" y="54" width="2.5" height="13" fill="var(--tronco)"/><rect x="110" y="57" width="112" height="1.6" fill="var(--tronco)"/><use href="#boi" x="150" y="44" width="36" height="22"/><use href="#boi" x="190" y="49" width="32" height="19"/><use href="#chama" x="20" y="44" width="22" height="28"/><use href="#chama" x="42" y="44" width="24" height="30"/><use href="#chama" x="64" y="47" width="20" height="25"/><g fill="var(--fumaca)" opacity="0.8"><circle cx="40" cy="32" r="9"/><circle cx="50" cy="26" r="11"/><circle cx="62" cy="30" r="9"/><circle cx="52" cy="37" r="8"/><circle cx="32" cy="36" r="6"/></g></symbol>
+<symbol id="v-campo" viewBox="0 0 240 80" preserveAspectRatio="xMidYMax slice"><rect width="240" height="80" fill="var(--ceu)"/><circle cx="195" cy="22" r="10" fill="var(--r2)"/><path class="l" d="M0 48 Q30 41 60 50 Q90 51 120 51 Q150 40 180 51 Q210 49 240 48 V400 H0Z" fill="var(--c-campo2)" opacity="1"/><path class="l" d="M0 60 Q30 53 60 62 Q90 62 120 59 Q150 58 180 61 Q210 62 240 61 V400 H0Z" fill="var(--c-campo)" opacity="1"/><path d="M95 73 l3 -9 l2 6 l2 -11 l2 10 l3 -7 l1 9z" fill="var(--capim)"/><path d="M113 73 l3 -9 l2 6 l2 -11 l2 10 l3 -7 l1 9z" fill="var(--capim)"/><path d="M131 73 l3 -9 l2 6 l2 -11 l2 10 l3 -7 l1 9z" fill="var(--capim)"/><path d="M149 73 l3 -9 l2 6 l2 -11 l2 10 l3 -7 l1 9z" fill="var(--capim)"/><path d="M167 73 l3 -9 l2 6 l2 -11 l2 10 l3 -7 l1 9z" fill="var(--capim)"/><path d="M185 73 l3 -9 l2 6 l2 -11 l2 10 l3 -7 l1 9z" fill="var(--capim)"/><path d="M203 73 l3 -9 l2 6 l2 -11 l2 10 l3 -7 l1 9z" fill="var(--capim)"/><path d="M221 73 l3 -9 l2 6 l2 -11 l2 10 l3 -7 l1 9z" fill="var(--capim)"/><use href="#chama" x="30" y="40" width="24" height="30"/><use href="#chama" x="52" y="47" width="20" height="25"/><g fill="var(--fumaca)" opacity="0.8"><circle cx="42" cy="32" r="9"/><circle cx="52" cy="26" r="11"/><circle cx="64" cy="30" r="9"/><circle cx="54" cy="37" r="8"/><circle cx="34" cy="36" r="6"/></g></symbol>
+<symbol id="v-alag" viewBox="0 0 240 80" preserveAspectRatio="xMidYMax slice"><rect width="240" height="80" fill="var(--ceu)"/><circle cx="40" cy="20" r="11" fill="var(--r2)"/><path class="l" d="M0 50 Q30 48 60 52 Q90 51 120 51 Q150 48 180 49 Q210 52 240 49 V400 H0Z" fill="var(--c-campo)" opacity="1"/><rect class="l" y="58" width="240" height="22" fill="var(--c-alag)"/><rect x="20" y="66" width="30" height="2" rx="1" fill="var(--agua-brilho)"/><rect x="70" y="72" width="40" height="2" rx="1" fill="var(--agua-brilho)"/><rect x="150" y="64" width="26" height="2" rx="1" fill="var(--agua-brilho)"/><rect x="190" y="74" width="34" height="2" rx="1" fill="var(--agua-brilho)"/><path class="l" d="M120 62 Q150 52 190 60 Q170 66 120 62Z" fill="var(--c-campo2)"/><path d="M126 61 l2 -7 l1 5 l1 -8 l1 8 l2 -6 l1 7z" fill="var(--capim)"/><path d="M141 61 l2 -7 l1 5 l1 -8 l1 8 l2 -6 l1 7z" fill="var(--capim)"/><path d="M156 61 l2 -7 l1 5 l1 -8 l1 8 l2 -6 l1 7z" fill="var(--capim)"/><path d="M171 61 l2 -7 l1 5 l1 -8 l1 8 l2 -6 l1 7z" fill="var(--capim)"/><use href="#chama" x="140" y="36" width="18" height="22"/><use href="#chama" x="156" y="30" width="22" height="28"/><g fill="var(--fumaca)" opacity="0.8"><circle cx="155" cy="26" r="9"/><circle cx="165" cy="20" r="11"/><circle cx="177" cy="24" r="9"/><circle cx="167" cy="31" r="8"/><circle cx="147" cy="30" r="6"/></g></symbol>
+<symbol id="v-lav" viewBox="0 0 240 80" preserveAspectRatio="xMidYMax slice"><rect width="240" height="80" fill="var(--ceu)"/><circle cx="205" cy="18" r="11" fill="var(--r2)"/><path class="l" d="M0 48 Q30 44 60 47 Q90 49 120 49 Q150 46 180 48 Q210 50 240 46 V400 H0Z" fill="var(--c-campo)" opacity="1"/><path class="l" d="M0 54 L240 48 V58 L0 64Z" fill="var(--c-lav)"/><path class="l" d="M0 62 L240 56 V66 L0 72Z" fill="var(--c-lav2)"/><path class="l" d="M0 70 L240 64 V74 L0 80Z" fill="var(--c-lav)"/><path class="l" d="M0 78 L240 72 V82 L0 88Z" fill="var(--c-lav2)"/><g fill="var(--silo)"><rect x="176" y="30" width="14" height="24"/><path d="M176 30 q7-8 14 0z"/><rect x="194" y="38" width="10" height="16"/></g><use href="#chama" x="40" y="37" width="20" height="25"/><use href="#chama" x="58" y="32" width="24" height="30"/><g fill="var(--fumaca)" opacity="0.8"><circle cx="52" cy="26" r="9"/><circle cx="62" cy="20" r="11"/><circle cx="74" cy="24" r="9"/><circle cx="64" cy="31" r="8"/><circle cx="44" cy="30" r="6"/></g></symbol>
+<symbol id="v-mos" viewBox="0 0 240 80" preserveAspectRatio="xMidYMax slice"><rect width="240" height="80" fill="var(--ceu)"/><circle cx="30" cy="18" r="11" fill="var(--r2)"/><path class="l" d="M0 48 Q30 42 60 48 Q90 50 120 46 Q150 41 180 50 Q210 50 240 46 V400 H0Z" fill="var(--c-flor2)" opacity="1"/><path class="l" d="M0 56 l70 -4 v14 l-70 4z" fill="var(--c-pasto)"/><path class="l" d="M70 52 l60 -4 v14 l-60 4z" fill="var(--c-mos)"/><path class="l" d="M130 52 l60 -4 v14 l-60 4z" fill="var(--c-lav)"/><path class="l" d="M190 50 l50 -4 v14 l-50 4z" fill="var(--c-pasto)"/><path class="l" d="M0 70 l90 -4 v14 l-90 4z" fill="var(--c-mos)"/><path class="l" d="M90 66 l80 -4 v14 l-80 4z" fill="var(--c-pasto)"/><path class="l" d="M170 64 l70 -4 v14 l-70 4z" fill="var(--c-campo)"/><g><rect x="150" y="38" width="16" height="12" fill="var(--boi)"/><path d="M147 39 l11-9 l11 9z" fill="var(--r3)"/></g><use href="#chama" x="90" y="37" width="20" height="25"/><use href="#chama" x="106" y="34" width="22" height="28"/><g fill="var(--fumaca)" opacity="0.8"><circle cx="100" cy="26" r="9"/><circle cx="110" cy="20" r="11"/><circle cx="122" cy="24" r="9"/><circle cx="112" cy="31" r="8"/><circle cx="92" cy="30" r="6"/></g></symbol>
+<symbol id="v-out" viewBox="0 0 240 80" preserveAspectRatio="xMidYMax slice"><rect width="240" height="80" fill="var(--ceu)"/><circle cx="195" cy="22" r="10" fill="var(--r2)"/><path class="l" d="M0 48 Q30 41 60 50 Q90 51 120 51 Q150 40 180 51 Q210 49 240 48 V400 H0Z" fill="var(--c-campo2)" opacity="1"/><path class="l" d="M0 60 Q30 53 60 62 Q90 62 120 59 Q150 58 180 61 Q210 62 240 61 V400 H0Z" fill="var(--c-campo)" opacity="1"/><path d="M95 73 l3 -9 l2 6 l2 -11 l2 10 l3 -7 l1 9z" fill="var(--capim)"/><path d="M113 73 l3 -9 l2 6 l2 -11 l2 10 l3 -7 l1 9z" fill="var(--capim)"/><path d="M131 73 l3 -9 l2 6 l2 -11 l2 10 l3 -7 l1 9z" fill="var(--capim)"/><path d="M149 73 l3 -9 l2 6 l2 -11 l2 10 l3 -7 l1 9z" fill="var(--capim)"/><path d="M167 73 l3 -9 l2 6 l2 -11 l2 10 l3 -7 l1 9z" fill="var(--capim)"/><path d="M185 73 l3 -9 l2 6 l2 -11 l2 10 l3 -7 l1 9z" fill="var(--capim)"/><path d="M203 73 l3 -9 l2 6 l2 -11 l2 10 l3 -7 l1 9z" fill="var(--capim)"/><path d="M221 73 l3 -9 l2 6 l2 -11 l2 10 l3 -7 l1 9z" fill="var(--capim)"/><use href="#chama" x="30" y="40" width="24" height="30"/><use href="#chama" x="52" y="47" width="20" height="25"/><g fill="var(--fumaca)" opacity="0.8"><circle cx="42" cy="32" r="9"/><circle cx="52" cy="26" r="11"/><circle cx="64" cy="30" r="9"/><circle cx="54" cy="37" r="8"/><circle cx="34" cy="36" r="6"/></g></symbol>
+<symbol id="capa" viewBox="0 0 960 200" preserveAspectRatio="xMidYMax slice"><rect width="960" height="200" fill="var(--ceu)"/><circle cx="760" cy="52" r="26" fill="var(--r2)"/><g fill="var(--fumaca)" opacity="0.75"><circle cx="330" cy="70" r="20"/><circle cx="352" cy="57" r="24"/><circle cx="378" cy="66" r="20"/><circle cx="356" cy="81" r="18"/><circle cx="312" cy="79" r="13"/></g><g fill="var(--fumaca)" opacity="0.6"><circle cx="560" cy="60" r="14"/><circle cx="576" cy="50" r="18"/><circle cx="595" cy="57" r="14"/><circle cx="579" cy="68" r="13"/><circle cx="547" cy="66" r="10"/></g><path class="l" d="M0 120 Q120 106 240 121 Q360 128 480 119 Q600 106 720 121 Q840 124 960 120 V400 H0Z" fill="var(--c-campo2)" opacity="1"/><path class="l" d="M0 140 Q120 131 240 141 Q360 144 480 137 Q600 136 720 139 Q840 143 960 143 V400 H0Z" fill="var(--c-campo)" opacity="1"/><g fill="var(--c-flor2)"><circle cx="-10" cy="122" r="18"/><circle cx="-23" cy="128" r="12"/><circle cx="4" cy="127" r="13"/></g><g fill="var(--c-flor2)"><circle cx="20" cy="122" r="18"/><circle cx="7" cy="128" r="12"/><circle cx="34" cy="127" r="13"/></g><g fill="var(--c-flor2)"><circle cx="50" cy="122" r="18"/><circle cx="37" cy="128" r="12"/><circle cx="64" cy="127" r="13"/></g><g fill="var(--c-flor2)"><circle cx="80" cy="122" r="18"/><circle cx="67" cy="128" r="12"/><circle cx="94" cy="127" r="13"/></g><g fill="var(--c-flor2)"><circle cx="110" cy="122" r="18"/><circle cx="97" cy="128" r="12"/><circle cx="124" cy="127" r="13"/></g><g fill="var(--c-flor2)"><circle cx="140" cy="122" r="18"/><circle cx="127" cy="128" r="12"/><circle cx="154" cy="127" r="13"/></g><g fill="var(--c-flor2)"><circle cx="170" cy="122" r="18"/><circle cx="157" cy="128" r="12"/><circle cx="184" cy="127" r="13"/></g><g fill="var(--c-flor2)"><circle cx="200" cy="122" r="18"/><circle cx="187" cy="128" r="12"/><circle cx="214" cy="127" r="13"/></g><g fill="var(--c-flor2)"><circle cx="230" cy="122" r="18"/><circle cx="217" cy="128" r="12"/><circle cx="244" cy="127" r="13"/></g><g fill="var(--c-flor)"><circle cx="0" cy="146" r="20"/><circle cx="-14" cy="153" r="13"/><circle cx="15" cy="152" r="14"/></g><g fill="var(--c-flor)"><circle cx="36" cy="146" r="20"/><circle cx="22" cy="153" r="13"/><circle cx="51" cy="152" r="14"/></g><g fill="var(--c-flor)"><circle cx="72" cy="146" r="20"/><circle cx="58" cy="153" r="13"/><circle cx="87" cy="152" r="14"/></g><g fill="var(--c-flor)"><circle cx="108" cy="146" r="20"/><circle cx="94" cy="153" r="13"/><circle cx="123" cy="152" r="14"/></g><g fill="var(--c-flor)"><circle cx="144" cy="146" r="20"/><circle cx="130" cy="153" r="13"/><circle cx="159" cy="152" r="14"/></g><g fill="var(--c-flor)"><circle cx="180" cy="146" r="20"/><circle cx="166" cy="153" r="13"/><circle cx="195" cy="152" r="14"/></g><g fill="var(--c-flor)"><circle cx="216" cy="146" r="20"/><circle cx="202" cy="153" r="13"/><circle cx="231" cy="152" r="14"/></g><path d="M300 150 q-3 -16 3 -26 q-10 -6 -14 -13 l3 -2 q6 6 13 10 q5 -8 11 -11 l2 3 q-6 5 -8 13 q-3 10 0 27z" fill="var(--tronco)"/><g fill="var(--copa-cerr)"><ellipse cx="287" cy="110" rx="13" ry="8"/><ellipse cx="313" cy="105" rx="14" ry="8"/><ellipse cx="302" cy="100" rx="10" ry="6"/></g><path d="M380 146 q-3 -13 3 -21 q-8 -5 -12 -10 l3 -1 q5 5 10 8 q4 -6 9 -9 l1 3 q-5 4 -6 10 q-3 8 0 22z" fill="var(--tronco)"/><g fill="var(--copa-cerr)"><ellipse cx="370" cy="114" rx="10" ry="6"/><ellipse cx="390" cy="110" rx="12" ry="6"/><ellipse cx="381" cy="106" rx="8" ry="5"/></g><path d="M440 152 q-3 -15 3 -24 q-9 -6 -14 -12 l3 -2 q6 6 12 9 q4 -8 10 -10 l2 3 q-6 4 -8 12 q-3 9 0 26z" fill="var(--tronco)"/><g fill="var(--copa-cerr)"><ellipse cx="428" cy="114" rx="12" ry="8"/><ellipse cx="452" cy="110" rx="14" ry="8"/><ellipse cx="442" cy="106" rx="9" ry="6"/></g><path class="l" d="M0 162 Q120 157 240 163 Q360 165 480 164 Q600 158 720 160 Q840 164 960 160 V400 H0Z" fill="var(--c-pasto)" opacity="1"/><rect x="520" y="164" width="2.5" height="13" fill="var(--tronco)"/><rect x="536" y="164" width="2.5" height="13" fill="var(--tronco)"/><rect x="552" y="164" width="2.5" height="13" fill="var(--tronco)"/><rect x="568" y="164" width="2.5" height="13" fill="var(--tronco)"/><rect x="584" y="164" width="2.5" height="13" fill="var(--tronco)"/><rect x="600" y="164" width="2.5" height="13" fill="var(--tronco)"/><rect x="616" y="164" width="2.5" height="13" fill="var(--tronco)"/><rect x="632" y="164" width="2.5" height="13" fill="var(--tronco)"/><rect x="648" y="164" width="2.5" height="13" fill="var(--tronco)"/><rect x="664" y="164" width="2.5" height="13" fill="var(--tronco)"/><rect x="680" y="164" width="2.5" height="13" fill="var(--tronco)"/><rect x="696" y="164" width="2.5" height="13" fill="var(--tronco)"/><rect x="520" y="167" width="166" height="1.6" fill="var(--tronco)"/><use href="#boi" x="560" y="142" width="56" height="34"/><use href="#boi" x="630" y="151" width="48" height="29"/><path class="l" d="M700 170 Q800 150 960 160 V200 H700Z" fill="var(--c-alag)"/><rect x="740" y="180" width="40" height="3" rx="1.5" fill="var(--agua-brilho)"/><rect x="820" y="188" width="50" height="3" rx="1.5" fill="var(--agua-brilho)"/><rect x="900" y="176" width="30" height="3" rx="1.5" fill="var(--agua-brilho)"/><path d="M713 172 l4 -12 l2 8 l2 -14 l2 13 l4 -10 l1 12z" fill="var(--capim)"/><path d="M753 172 l4 -12 l2 8 l2 -14 l2 13 l4 -10 l1 12z" fill="var(--capim)"/><path d="M853 172 l4 -12 l2 8 l2 -14 l2 13 l4 -10 l1 12z" fill="var(--capim)"/><path d="M923 172 l4 -12 l2 8 l2 -14 l2 13 l4 -10 l1 12z" fill="var(--capim)"/><use href="#chama" x="230" y="113" width="44" height="55"/><use href="#chama" x="262" y="102" width="56" height="70"/><use href="#chama" x="300" y="110" width="48" height="60"/><use href="#chama" x="338" y="99" width="60" height="75"/><use href="#chama" x="380" y="117" width="44" height="55"/><use href="#chama" x="470" y="131" width="36" height="45"/><path class="l" d="M0 178 Q240 168 480 182 T960 184 V200 H0Z" fill="var(--c-cerr)"/></symbol>
+</svg>
+<header class="capa">
+  <div>
+    <p class="selo">Brasil · 27 estados · 2019–2025</p>
+    <h1>Almanaque<span>do Fogo</span></h1>
+  </div>
+  <div class="escolha">
+    <label for="uf">Escolha o estado</label>
+    <select id="uf"></select>
+    <p class="sub">Em que mês o fogo costuma chegar em cada região, e quanto queima. <strong>Para se preparar antes da época do fogo.</strong></p>
+  </div>
+</header>
+<svg class="capa-ilu" role="img" aria-label="Paisagem em recortes de papel: floresta, cerrado, pasto com bois e campo alagado, com uma linha de fogo e fumaça"><use href="#capa"/></svg>
+
+<section aria-labelledby="ler">
+  <div class="sec-cab"><h2 id="ler">Como ler</h2></div>
+  <div class="texto"><p>Cada quadradinho é um mês. O número é a parte do fogo do ano que cai naquele mês, em média de 2019 a 2025. A cor diz o tamanho do risco:</p></div>
+  <ul class="legenda">
+    <li><i class="r4"></i>muito alto <small>20% ou mais</small></li>
+    <li><i class="r3"></i>alto <small>10 a 20%</small></li>
+    <li><i class="r2"></i>atenção <small>4 a 10%</small></li>
+    <li><i class="r1"></i>baixo <small>menos de 4%</small></li>
+  </ul>
+</section>
+
+<section aria-labelledby="clima">
+  <div class="sec-cab"><h2 id="clima">Fogo e clima</h2><p>Brasil, área queimada por ano (milhões de hectares).</p></div>
+  <div class="clima">
+    <div class="texto"><p>Em <strong>2024</strong>, ano de seca severa em boa parte do país, queimaram <strong>30,9 milhões de hectares</strong>, quase o dobro da média dos outros seis anos (15,8 milhões). Em 67 das 138 regiões, 2024 foi o pior ano da série.</p>
+    <p>Quase todo fogo começa pela mão de alguém, mas é o tempo seco e quente que faz ele crescer e escapar. Com o clima mudando, anos assim tendem a ficar mais frequentes. Saber o mês de risco da sua região é uma forma simples de adaptação: dá para se preparar antes.</p></div>
+    <div class="barras barras-br" role="img" aria-label="Área queimada no Brasil: 2019 17,7; 2020 18,0; 2021 14,1; 2022 16,3; 2023 17,2; 2024 30,9; 2025 11,2 milhões de hectares">
+      <div><b>17,7</b><span style="height:57%"></span><small>19</small></div><div><b>18,0</b><span style="height:58%"></span><small>20</small></div><div><b>14,1</b><span style="height:46%"></span><small>21</small></div><div><b>16,3</b><span style="height:53%"></span><small>22</small></div><div><b>17,2</b><span style="height:56%"></span><small>23</small></div><div><b>30,9</b><span style="height:100%;background:var(--r4)"></span><small>24</small></div><div><b>11,2</b><span style="height:36%"></span><small>25</small></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="t-estado">
+  <div class="sec-cab"><h2 id="t-estado">—</h2><p id="t-estado-sub"></p></div>
+  <div class="para" id="resumo"></div>
+</section>
+
+<section aria-labelledby="t-mun" id="sec-mun" hidden>
+  <div class="sec-cab"><h2 id="t-mun">Seu município</h2><p>O calendário de cada município, com os mesmos dados.</p></div>
+  <div class="mun-busca">
+    <label for="mun">Procure seu município</label>
+    <input id="mun" list="mun-lista" autocomplete="off" placeholder="Digite o nome">
+    <datalist id="mun-lista"></datalist>
+    <p class="dica" id="mun-dica"></p>
+  </div>
+  <div id="mun-ficha" aria-live="polite"></div>
+</section>
+
+
+<section aria-labelledby="t-pergunta" class="pergunta">
+  <div class="sec-cab"><h2 id="t-pergunta">Isso ajuda você?</h2><p>Resposta anônima: sem nome, e-mail ou telefone.</p></div>
+  <form id="f-pergunta" novalidate>
+    <fieldset>
+      <legend>Este calendário vai mudar algo na sua preparação para a época do fogo?</legend>
+      <div class="opcoes">
+        <label><input type="radio" name="vai_mudar" value="sim" id="vm-sim"> Sim</label>
+        <label><input type="radio" name="vai_mudar" value="talvez" id="vm-talvez"> Talvez</label>
+        <label><input type="radio" name="vai_mudar" value="nao" id="vm-nao"> Não</label>
+      </div>
+    </fieldset>
+    <label for="quem">Você é</label>
+    <select id="quem">
+      <option value="">Prefiro não dizer</option>
+      <option value="produtor">Produtor ou produtora rural</option>
+      <option value="brigada">Brigadista ou bombeiro</option>
+      <option value="escola">Professor, professora ou estudante</option>
+      <option value="orgao_publico">Trabalho em órgão público</option>
+      <option value="morador">Moro na região</option>
+      <option value="outro">Outro</option>
+    </select>
+    <label for="comentario">O que você vai fazer diferente? <small>(opcional, não escreva nome nem telefone)</small></label>
+    <textarea id="comentario" maxlength="400" rows="3"></textarea>
+    <button type="submit" id="enviar">Enviar resposta</button>
+    <p id="pergunta-msg" class="dica" aria-live="polite"></p>
+  </form>
+</section>
+
+<section aria-labelledby="roda">
+  <div class="sec-cab"><h2 id="roda">A roda do fogo</h2><p id="roda-sub"></p></div>
+  <div id="roda-tab"></div>
+  <p class="nota" id="roda-nota"></p>
+</section>
+
+<div id="grupos"></div>
+
+<footer class="fontes">
+  <div>
+    <h2>De onde vêm os números</h2>
+    <p><strong>Calendário:</strong> MapBiomas Monitor do Fogo (Sentinel-2, 10 m), área queimada por mês em todos os municípios do Brasil, 2019 a 2025.</p>
+    <p><strong>Quantas vezes já queimou:</strong> MapBiomas Fogo Coleção 5.1 (Landsat, 30 m, 1985–2025). <strong>O que queima</strong> (2016–2025): o mesmo fogo cruzado com MapBiomas Cobertura e Uso, Coleção 11, em todas as regiões. Conferido com o Monitor do Fogo por estado (2019–2025).</p>
+  </div>
+  <div>
+    <h2>Regiões e autoria</h2>
+    <p>Regiões Geográficas Intermediárias do IBGE (2017). No Pará, Regiões de Integração (Decreto Estadual 1.066/2008, redação do Decreto 2.146/2022).</p>
+    <p>Organização, análise e texto: Priscila Motta Gadelha Silva, Engenheira Cartógrafa e Agrimensora. Dados abertos do MapBiomas.</p>
+    <p>Os textos descrevem quando e onde o fogo acontece. Não substituem as orientações dos órgãos ambientais e da Defesa Civil.</p>
+  </div>
+  <div>
+    <h2>Limites</h2>
+    <p>O calendário mede área queimada, não focos de calor. Sete anos (2019 a 2025) mostram o padrão, mas um ano fora do comum pesa na média. A recorrência usa Landsat (30 m) e o calendário usa Sentinel-2 (10 m): os números de área das duas fontes não se somam. As faixas de risco (20%, 10% e 4% do fogo do ano) foram escolhidas para separar a época do fogo do resto do ano: um mês com 4% recebe cerca de metade do que receberia se o fogo fosse igual o ano todo (8,3%).</p>
+  </div>
+</footer>
+</div>
+
+<script>
+const UFS={AC:'Acre',AL:'Alagoas',AM:'Amazonas',AP:'Amapá',BA:'Bahia',CE:'Ceará',DF:'Distrito Federal',ES:'Espírito Santo',GO:'Goiás',MA:'Maranhão',MG:'Minas Gerais',MS:'Mato Grosso do Sul',MT:'Mato Grosso',PA:'Pará',PB:'Paraíba',PE:'Pernambuco',PI:'Piauí',PR:'Paraná',RJ:'Rio de Janeiro',RN:'Rio Grande do Norte',RO:'Rondônia',RR:'Roraima',RS:'Rio Grande do Sul',SC:'Santa Catarina',SE:'Sergipe',SP:'São Paulo',TO:'Tocantins'};
+const M=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const ML=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const FX={'muito alto':'r4','alto':'r3','atenção':'r2','baixo':'r1'};
+const COR={'pasto':'c-pasto','floresta':'c-flor','campo alagado':'c-alag','campo natural':'c-campo','cerrado (savana)':'c-cerr','mosaico de roça e pasto':'c-mos','lavoura':'c-lav','outros':'c-out'};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+const pf=x=>x<10?String(Math.round(x*10)/10).replace('.',','):String(Math.round(x));
+const nf=x=>Math.round(x).toLocaleString('pt-BR');
+const ha=x=>x>=1e6?(pf(x/1e6)+' milhões de hectares').replace(/^1 milhões/,'1 milhão'):x>=1e3?pf(x/1e3)+' mil hectares':nf(x)+' hectares';
+const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-');
+let CAL,EX;const MUN={};
+
+function grupo(r){const i=M.indexOf(r.mes_pico);return i>=5&&i<=8?'cedo':(i>=9||i===0)?'tardio':'outro';}
+function listaMeses(r,f){return M.filter(m=>r.faixa_mensal[m]===f);}
+function ano(r){return '<ol class="ano" aria-label="Parte do fogo do ano em cada mês (%)">'+M.map((m,i)=>`<li class="${FX[r.faixa_mensal[m]]}" title="${ML[i]}: ${pf(r.pct_mensal[m])}% do fogo do ano"><span class="m">${m}</span><span class="p">${pf(r.pct_mensal[m])}</span></li>`).join('')+'</ol>';}
+function cob(d){const e=Object.entries(d);return `<div class="cob" role="img" aria-label="O que queima">${e.filter(([k,v])=>v>=.5).map(([k,v])=>`<span class="${COR[k]||'c-out'}" style="flex:${v}" title="${esc(k)}: ${pf(v)}%"></span>`).join('')}</div><ul class="cob-leg">${e.slice(0,3).map(([k,v])=>`<li><i class="${COR[k]||'c-out'}"></i>${esc(k)} <b>${pf(v)}%</b></li>`).join('')}</ul>`;}
+function juntar(l){l=l.map(m=>ML[M.indexOf(m)]);return l.length>1?l.slice(0,-1).join(', ')+' e '+l.at(-1):l[0];}
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+function mcard(uf,m){
+  if(!m.media_anual_ha) return `<article class="regiao"><header class="rg-cab"><h3>${esc(m.nome)}</h3></header><p class="lead">Não houve fogo mapeado neste município de 2019 a 2025.</p><p class="apoio">Faz parte da região <a href="#${slug(m.regiao)}">${esc(m.regiao)}</a>. Veja o calendário da região como referência.</p></article>`;
+  const reg=CAL[uf].regioes[m.regiao]||{}, c=(uf==='PA'&&EX.cobertura[m.regiao])||reg.cobertura||null;
+  const i=M.indexOf(m.mes_pico),n=m.pico_em_quantos_anos.split('/')[0],p=m.pct_mensal[m.mes_pico];
+  const ma=listaMeses(m,'muito alto').filter(x=>x!==m.mes_pico),al=listaMeses(m,'alto'),at=listaMeses(m,'atenção');
+  let lead=`**O mês mais perigoso é ${ML[i]}** (${pf(p)}% do fogo do ano), e foi o pior mês em ${n} de 7 anos.`;
+  if(ma.length) lead+=` ${cap(juntar(ma))} também ${ma.length>1?'têm':'tem'} risco muito alto.`;
+  if(al.length) lead+=` ${cap(juntar(al))} ${al.length>1?'têm':'tem'} risco alto.`;
+  if(at.length) lead+=` ${cap(juntar(at))} ${at.length>1?'pedem':'pede'} atenção.`;
+  const rec=m.recorrencia;
+  return `<article class="regiao">
+  ${ilu(c)}
+  <header class="rg-cab"><h3>${esc(m.nome)}</h3><p class="pico">pico em <b>${ML[i]}</b><span>pior mês em ${n} de 7 anos</span></p></header>
+  ${ano(m)}
+  ${m.media_anual_ha<100?'<p class="aviso">Município com pouco fogo: o calendário serve só como referência. Veja também a região.</p>':''}
+  <p class="lead">${md(lead)}</p>
+  <p class="apoio">Em média, ${ha(m.media_anual_ha)} queimados por ano; o pior ano foi ${m.ano_mais_queimado}. Faz parte da região <a href="#${slug(m.regiao)}" data-reg>${esc(m.regiao)}</a>.</p>
+  <dl class="fatos">
+    <div><dt>queima por ano</dt><dd>${nf(m.media_anual_ha)} <small>ha</small></dd></div>
+    ${rec?`<div><dt>já queimou desde 1985</dt><dd>${pf(rec.pct_ja_queimou)}<small>% da terra</small></dd></div><div><dt>queimou 3 vezes ou mais</dt><dd>${pf(rec.pct_3_ou_mais)}<small>% da terra</small></dd></div>`:`<div><dt>pior ano</dt><dd>${m.ano_mais_queimado}</dd></div>`}
+  </dl>
+  ${c?`<div class="oque"><h4>O que queima na região <span>2016–2025</span></h4>${cob(c)}</div>`:''}
+</article>`;
+}
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+async function prepMun(uf){
+  if(!(uf in MUN)){try{MUN[uf]=await fetch(`municipios/municipios_${uf}.json`).then(r=>r.json());}catch(e){MUN[uf]=null;}}
+  if(document.getElementById('uf').value!==uf) return;
+  const sec=document.getElementById('sec-mun'),inp=document.getElementById('mun'),fic=document.getElementById('mun-ficha');
+  const D=MUN[uf]; sec.hidden=!D; fic.innerHTML=''; inp.value='';
+  if(!D) return;
+  const lista=Object.values(D).sort((a,b)=>a.nome.localeCompare(b.nome,'pt'));
+  document.getElementById('mun-lista').innerHTML=lista.map(m=>`<option value="${esc(m.nome)}">`).join('');
+  document.getElementById('mun-dica').textContent=`${lista.length} municípios.`;
+  const mostra=v=>{const m=lista.find(x=>norm(x.nome)===norm(v));if(!m)return false;fic.innerHTML=mcard(uf,m);try{localStorage.setItem('mun-'+uf,m.nome)}catch(e){};return true;};
+  inp.oninput=()=>mostra(inp.value); inp.onchange=()=>{if(!mostra(inp.value)&&inp.value.trim())fic.innerHTML='<p class="nota">Não achei esse nome. Escolha um da lista.</p>';};
+  try{const s=localStorage.getItem('mun-'+uf);if(s){inp.value=s;mostra(s);}}catch(e){}
+}
+function textoAuto(nome,r){
+  const i=M.indexOf(r.mes_pico),p=r.pct_mensal[r.mes_pico],n=r.pico_em_quantos_anos.split('/')[0];
+  const ma=listaMeses(r,'muito alto').filter(m=>m!==r.mes_pico),al=listaMeses(r,'alto'),at=listaMeses(r,'atenção');
+  let lead=`**O mês mais perigoso é ${ML[i]}** (${pf(p)}% do fogo do ano), e foi o pior mês em ${n} de 7 anos.`;
+  if(ma.length) lead+=` ${cap(juntar(ma))} também ${ma.length>1?'têm':'tem'} risco muito alto.`;
+  if(al.length) lead+=` ${cap(juntar(al))} ${al.length>1?'têm':'tem'} risco alto.`;
+  if(at.length) lead+=` ${cap(juntar(at))} ${at.length>1?'pedem':'pede'} atenção.`;
+  const mun=r.municipios_que_mais_queimam.map(x=>x[0]);
+  const apoio=`Em média, ${ha(r.media_anual_ha)} queimados por ano; o pior ano foi ${r.ano_mais_queimado}. ${mun.length>1?mun.slice(0,-1).join(', ')+' e '+mun.at(-1)+' são os municípios':mun[0]+' é o município'} com mais área queimada.`;
+  return {lead,apoio};
+}
+const ILU={'floresta':'flor','cerrado (savana)':'cerr','pasto':'pasto','campo natural':'campo','campo alagado':'alag','lavoura':'lav','mosaico de roça e pasto':'mos','outros':'out'};
+function ilu(c){if(!c)return '';const k=Object.entries(c).sort((a,b)=>b[1]-a[1])[0][0];return `<svg class="rg-ilu" aria-hidden="true" focusable="false"><use href="#v-${ILU[k]||'out'}"/></svg>`;}
+function extremo(r){const a=r.anual_ha;if(!a||r.media_anual_ha<1000)return '';const y=Object.keys(a).reduce((x,k)=>a[k]>a[x]?k:x);const o=Object.keys(a).filter(k=>k!==y),m=o.reduce((s,k)=>s+a[k],0)/o.length;if(!m)return '';const x=a[y]/m;if(x<1.5)return '';return `<p class="extremo">Ano extremo: em <strong>${y}</strong> queimou <strong>${pf(x)} vezes</strong> a média dos outros anos.</p>`;}
+function card(uf,nome,r){
+  const pouco=r.media_anual_ha<1000;
+  const t=(uf==='PA'&&EX.textos[nome])?EX.textos[nome]:textoAuto(nome,r);
+  const rec=(uf==='PA'&&EX.recorrencia[nome])||r.recorrencia||null, c=(uf==='PA'&&EX.cobertura[nome])||r.cobertura||null;
+  const i=M.indexOf(r.mes_pico),n=r.pico_em_quantos_anos.split('/')[0];
+  return `<article class="regiao" id="${slug(nome)}">
+  ${ilu(c)}
+  <header class="rg-cab"><h3>${esc(nome)}</h3><p class="pico">pico em <b>${ML[i]}</b><span>pior mês em ${n} de 7 anos</span></p></header>
+  ${ano(r)}
+  ${pouco?'<p class="aviso">Região com pouco fogo: o calendário serve só como referência.</p>':''}
+  <p class="lead">${md(t.lead)}</p>
+  <p class="apoio">${md(t.apoio)}</p>
+  ${extremo(r)}
+  <dl class="fatos">
+    <div><dt>queima por ano</dt><dd>${nf(r.media_anual_ha)} <small>ha</small></dd></div>
+    ${rec?`<div><dt>já queimou desde 1985</dt><dd>${pf(rec.pct_ja_queimou)}<small>% da terra</small></dd></div><div><dt>queimou 3 vezes ou mais</dt><dd>${pf(rec.pct_3_ou_mais)}<small>% da terra</small></dd></div>`:`<div><dt>pior ano</dt><dd>${r.ano_mais_queimado}</dd></div><div><dt>municípios</dt><dd>${r.n_municipios}</dd></div>`}
+  </dl>
+  ${c?`<div class="oque"><h4>O que queima <span>2016–2025</span></h4>${cob(c)}</div>`:''}
+</article>`;
+}
+function roda(uf,regs,grupos){
+  let h='<div class="tab-wrap"><table class="roda"><thead><tr><th></th>'+M.map(m=>`<th scope="col">${m}</th>`).join('')+'</tr></thead><tbody>';
+  for(const [g,tit] of [['cedo','Fogo cedo'],['tardio','Fogo tardio'],['outro','Outra época']]){
+    const lst=grupos[g]; if(!lst.length) continue;
+    h+=`<tr class="grp"><th colspan="13" scope="colgroup">${tit}</th></tr>`;
+    for(const nome of lst){const r=regs[nome];h+=`<tr><th scope="row"><a href="#${slug(nome)}">${esc(nome)}</a></th>`+M.map(m=>`<td class="${FX[r.faixa_mensal[m]]}"><span>${pf(r.pct_mensal[m])}</span></td>`).join('')+'</tr>';}
+  }
+  return h+'</tbody></table></div>';
+}
+const TIT={cedo:['Fogo cedo','Pico entre junho e setembro.'],tardio:['Fogo tardio','Pico entre outubro e janeiro.'],outro:['Outra época','Pico entre fevereiro e maio.']};
+function render(uf){
+  const E=CAL[uf], est=E.estado, regs=E.regioes, BR=CAL.BR.estado;
+  document.getElementById('t-estado').textContent=UFS[uf];
+  document.getElementById('t-estado-sub').textContent=`${Object.keys(regs).length} ${E.tipo_regiao.startsWith('Regiões de Integração')?'Regiões de Integração':'regiões intermediárias do IBGE'}.`;
+  const pctBR=100*est.media_anual_ha/BR.media_anual_ha;
+  const i=M.indexOf(est.mes_pico);
+  let res=`<div><div class="big">${ML[i]}</div><p>é o mês com mais fogo no estado (${pf(est.pct_mensal[est.mes_pico])}% do ano). Foi o pior mês em ${est.pico_em_quantos_anos.split('/')[0]} de 7 anos.</p></div>
+  <div><div class="big">${ha(est.media_anual_ha).replace(' de hectares','').replace(' hectares','')}</div><p>${est.media_anual_ha>=1e6?'de ':''}hectares queimados por ano, em média. É ${pf(pctBR)}% de todo o fogo do Brasil.</p></div>`;
+  if(uf==='PA'){const P=EX.recorrencia['Pará'],C=EX.cobertura['Pará'];res+=`<div><p style="margin:0 0 .6rem"><strong>${pf(P.pct_ja_queimou)}%</strong> do território já queimou desde 1985. <strong>O que queima</strong> nos últimos 10 anos:</p>${cob(C)}</div>`;}
+  else res+=`<div><p style="margin:0 0 .6rem"><strong>${pf(est.recorrencia.pct_ja_queimou)}%</strong> do território já queimou desde 1985, e ${pf(est.recorrencia.pct_3_ou_mais)}% queimou 3 vezes ou mais. <strong>Ano a ano</strong> (mil hectares):</p>${anos(est.anual_ha)}${est.cobertura?`<p style="margin:.9rem 0 .6rem"><strong>O que queima</strong> (2016–2025):</p>${cob(est.cobertura)}`:''}</div>`;
+  document.getElementById('resumo').innerHTML=res;
+  const fogo=Object.keys(regs).filter(n=>regs[n].media_anual_ha>=1000);
+  const pouco=Object.keys(regs).filter(n=>regs[n].media_anual_ha<1000);
+  const ord=l=>l.sort((a,b)=>regs[b].media_anual_ha-regs[a].media_anual_ha);
+  const grupos={cedo:[],tardio:[],outro:[]}; fogo.forEach(n=>grupos[grupo(regs[n])].push(n)); Object.values(grupos).forEach(ord);
+  document.getElementById('roda-sub').textContent='Regiões mês a mês. Toque no nome para ir à ficha.';
+  document.getElementById('roda-tab').innerHTML=fogo.length?roda(uf,regs,grupos):'<p class="nota">Nenhuma região deste estado passa de mil hectares queimados por ano.</p>';
+  document.getElementById('roda-nota').textContent=pouco.length?`Com menos de mil hectares por ano e fora da roda: ${pouco.join(', ')}.`:'';
+  const all={cedo:[],tardio:[],outro:[]}; Object.keys(regs).forEach(n=>all[grupo(regs[n])].push(n)); Object.values(all).forEach(ord);
+  document.getElementById('grupos').innerHTML=Object.entries(all).filter(([g,l])=>l.length).map(([g,l])=>`<section aria-labelledby="g-${g}"><div class="sec-cab"><h2 id="g-${g}">${TIT[g][0]}</h2><p>${TIT[g][1]}</p></div><div class="grade">${l.map(n=>card(uf,n,regs[n])).join('')}</div></section>`).join('');
+  document.title=`Almanaque do Fogo · ${UFS[uf]}`;
+  prepMun(uf);
+}
+function anos(a){const e=Object.entries(a),mx=Math.max(...e.map(x=>x[1]));return '<div class="barras">'+e.map(([y,v])=>`<div title="${y}: ${nf(v)} ha"><span style="height:${Math.max(2,100*v/mx)}%"></span><small>${String(y).slice(2)}</small></div>`).join('')+'</div>';}
+(async()=>{
+  [CAL,EX]=await Promise.all([fetch('calendario_fogo_BR.json').then(r=>r.json()),fetch('extras_PA.json').then(r=>r.json())]);
+  const sel=document.getElementById('uf');
+  sel.innerHTML=Object.keys(UFS).sort((a,b)=>UFS[a].localeCompare(UFS[b],'pt')).map(u=>`<option value="${u}">${UFS[u]}</option>`).join('');
+  let uf='PA'; const h=location.hash.slice(1).toUpperCase(); if(UFS[h]) uf=h;
+  else{try{const s=localStorage.getItem('uf');if(UFS[s])uf=s;}catch(e){}}
+  sel.value=uf; render(uf);
+  sel.addEventListener('change',()=>{const u=sel.value;try{localStorage.setItem('uf',u)}catch(e){};history.replaceState(null,'','#'+u.toLowerCase());render(u);window.scrollTo({top:0});});
+  addEventListener('hashchange',()=>{const u=location.hash.slice(1).toUpperCase();if(UFS[u]){sel.value=u;render(u);}});
+})();
+</script>
+<script>
+(()=>{
+  const URL_='https://pdxjejfqzfgnhjsnhivs.supabase.co', KEY='sb_publishable_mYiltuNt9dPS6vVWoWCQtQ_jdmqLb0E';
+  const grava=/\.github\.io$/.test(location.hostname)||new URLSearchParams(location.search).has('gravar');
+  const post=(t,row)=>{if(!grava)return Promise.resolve(true);return fetch(URL_+'/rest/v1/'+t,{method:'POST',keepalive:true,headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row)}).then(r=>r.ok).catch(()=>false);};
+  const ufAtual=()=>{const s=document.getElementById('uf');return s&&s.value?s.value:null;};
+  const codMun=()=>{const u=ufAtual(),v=(document.getElementById('mun')||{}).value||'';if(!u||typeof MUN==='undefined'||!MUN[u])return null;const n=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();for(const [c,m] of Object.entries(MUN[u]))if(n(m.nome)===n(v))return +c;return null;};
+  const qr=new URLSearchParams(location.search).has('qr');
+  addEventListener('load',()=>setTimeout(()=>post('almanaque_uso',{evento:qr?'qr':'abriu',uf:ufAtual()}),800));
+  document.getElementById('uf').addEventListener('change',()=>post('almanaque_uso',{evento:'estado',uf:ufAtual()}));
+  const vistos=new Set();
+  document.getElementById('mun').addEventListener('change',()=>{const c=codMun();if(c&&!vistos.has(c)){vistos.add(c);post('almanaque_uso',{evento:'municipio',uf:ufAtual(),cod_ibge:c});}});
+  const f=document.getElementById('f-pergunta'),msg=document.getElementById('pergunta-msg'),bt=document.getElementById('enviar');
+  try{if(localStorage.getItem('almanaque-respondeu')){msg.textContent='Você já respondeu neste aparelho. Obrigada!';}}catch(e){}
+  f.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const v=(f.querySelector('input[name=vai_mudar]:checked')||{}).value;
+    if(!v){msg.textContent='Escolha Sim, Talvez ou Não antes de enviar.';return;}
+    bt.disabled=true;msg.textContent='Enviando…';
+    const com=document.getElementById('comentario').value.trim().slice(0,400)||null;
+    const ok=await post('almanaque_respostas',{uf:ufAtual(),cod_ibge:codMun(),vai_mudar:v,quem:document.getElementById('quem').value||null,comentario:com});
+    if(ok){msg.textContent='Obrigada! Sua resposta foi registrada.';f.reset();try{localStorage.setItem('almanaque-respondeu','1')}catch(e){}}
+    else{msg.textContent='Não foi possível enviar agora. Confira a internet e tente de novo.';}
+    bt.disabled=false;
+  });
+})();
+</script></body></html>
